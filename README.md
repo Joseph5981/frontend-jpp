@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Frontend JPP
 
-## Getting Started
+Aplicación web con Next.js para registro, login y gestión de productos (CRUD), conectada a la API del repositorio `backend-jpp`.
 
-First, run the development server:
+**Autor:** José Pop
+
+## Tecnologías
+
+- Next.js (App Router)
+- React
+- TypeScript
+- Tailwind CSS
+
+## Funcionalidades
+
+- Registro e inicio de sesión
+- Dashboard protegido: redirige al login si no hay sesión
+- CRUD de productos: crear, listar, editar y eliminar
+- Cierre de sesión
+
+## Requisitos
+
+- Node.js 20 o superior
+- pnpm
+- El backend corriendo en `http://localhost:3001`
+
+## Instalación y ejecución
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Configuración opcional
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Si el backend corre en otra dirección, crea un archivo `.env.local` con:
 
-## Learn More
+```
+NEXT_PUBLIC_API_URL=http://localhost:3001
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Estructura
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `src/lib/api.ts`: cliente de la API y manejo del token
+- `src/components/AuthForm.tsx`: formulario de login y registro
+- `src/app/login` y `src/app/register`: pantallas de acceso
+- `src/app/dashboard`: dashboard con el CRUD de productos
